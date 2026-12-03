@@ -83,13 +83,17 @@ persona lectora puedan reproducir la verificación.
 | Semáforo FEFO y devolución | 40 |
 | Sobrestock | 20 |
 | Quiebres y servicio | 100 |
-| Margen, DOH y rotación | 29 |
+| Margen, DOH y rotación | 27 |
 | Verificación de precios (Regla 5) | 20 |
 | Bitácora, escenarios y controles | 34 |
-| **Total** | **480** |
+| **Total** | **478** |
 
-Las 480 comparaciones coinciden (0 discrepancias). SS, ROP y Q_f se comparan en 19 productos
-porque uno de ellos (SKU-003) no tiene base de consumo por diseño del escenario.
+Las 478 comparaciones coinciden (0 discrepancias). SS, ROP y Q_f se comparan en 19 productos
+porque uno de ellos (SKU-003) no tiene base de consumo por diseño del escenario. En el grupo
+«Margen, DOH y rotación» se comparan el margen de los 20 productos y, por clase ABC, el DOH, su
+evaluación frente al umbral y la rotación; en la clase C, cuyos costos están incompletos por diseño
+del escenario (SKU-011), los tres valores son «No disponible» por la misma causa y se comparan una
+sola vez.
 
 Para comprobar que la verificación no coincide por defecto, se alteraron entradas en copias del
 libro sin recalcularlo (pruebas de sensibilidad P1 y P2 del Apéndice M). En ambos casos el
@@ -161,7 +165,7 @@ pip install pytest
 python -m pytest
 ```
 
-Las pruebas comprueban que el libro de ejemplo produce 480 coincidencias, que el programa
+Las pruebas comprueban que el libro de ejemplo produce 478 coincidencias, que el programa
 detecta entradas alteradas sin recalcular (pruebas P1 y P2), que rechaza archivos que no
 corresponden al libro y que genera correctamente los archivos TXT y CSV.
 

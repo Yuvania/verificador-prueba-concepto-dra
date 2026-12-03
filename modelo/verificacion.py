@@ -593,9 +593,17 @@ def comparar(libro, recalculo):
         agregar("Verificación de precios (Regla 5)", celda(fila, 13)[0], sku, r["regla5"],
                 celda(fila, 13)[1])
 
+    # Por clase ABC: si el DOH es calculable se comparan DOH, evaluación y rotación.
+    # Si la clase tiene costos incompletos, los tres valores son «No disponible» por la
+    # misma causa, por lo que se compara una sola vez (el DOH) para no contar tres veces
+    # la misma condición.
     for indice, (clase, cr) in enumerate(clase_resultado.items()):
         fila = FILA_CLASE[0] + indice
-        for columna, clave in ((6, "doh"), (8, "evaluacion"), (9, "rotacion")):
+        if es_numero(cr["doh"]):
+            lista_columna = ((6, "doh"), (8, "evaluacion"), (9, "rotacion"))
+        else:
+            lista_columna = ((6, "doh"),)
+        for columna, clave in lista_columna:
             agregar("Margen, DOH y rotación", celda(fila, columna)[0], "Clase " + str(clase),
                     cr[clave], celda(fila, columna)[1])
 

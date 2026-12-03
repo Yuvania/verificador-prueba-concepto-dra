@@ -19,7 +19,7 @@ LIBRO_EJEMPLO = os.path.join(RAIZ, "ejemplo", "PRUEBA_CONCEPTO_MODELO_DRA_20_PRO
 
 def test_libro_ejemplo_coincide_en_todas_las_comparaciones():
     resultado = verificar_libro(LIBRO_EJEMPLO)
-    assert resultado.total == 480
+    assert resultado.total == 478
     assert resultado.discrepancia == 0
     assert resultado.superado
 
@@ -30,6 +30,7 @@ def test_resumen_por_grupo_suma_el_total():
     conteo = {r.grupo: r.total for r in resultado.lista_resumen}
     assert conteo["Quiebres y servicio"] == 100
     assert conteo["Stock de seguridad SS"] == 19
+    assert conteo["Margen, DOH y rotación"] == 27
 
 
 def _copia_alterada(tmp_path, cambio):
@@ -82,4 +83,4 @@ def test_genera_txt_y_csv(tmp_path):
     assert "TOTAL" in generar_texto(resultado)
     with open(ruta_csv, encoding="utf-8-sig", newline="") as archivo:
         fila = list(csv.reader(archivo, delimiter=";"))
-    assert len(fila) == 481  # encabezado + 480 comparaciones
+    assert len(fila) == 479  # encabezado + 478 comparaciones
